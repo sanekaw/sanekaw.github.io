@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Детейлинг-студия «Пример 2» — мойка, полировка, химчистка и защита кузова</title>
+<meta name="description" content="Детейлинг-студия «Пример 2»: детейлинг-мойка, химчистка салона, полировка кузова, защитные покрытия. Запись по телефону или через форму на сайте.">
+<!--
+  ============================================================
+  АУДИТ СТОРОННИХ SDK — ОБЯЗАТЕЛЬНЫЙ ЧЕК-ЛИСТ ПЕРЕД ДОБАВЛЕНИЕМ
+  ЛЮБОГО СТОРОННЕГО СКРИПТА (аналитика, чаты, карты, реклама,
+  A/B-тесты, шрифты с CDN).
+  По умолчанию на сайте НЕТ сторонних скриптов. Перед добавлением:
+
+  1. ЗАЧЕМ: какая бизнес-задача не решается без него? Нет ли более
+     лёгкой альтернативы (форма, ссылка, событие)?
+  2. ДАННЫЕ: какие данные сервис собирает и передаёт (IP, устройство,
+     поведение, cookie, персональные данные)? Где хранит и как долго?
+  3. ПОЛИТИКА ВЕНДОРА: прочитайте его политику конфиденциальности —
+     передача третьим лицам, трансграничная передача, порядок удаления данных.
+  4. СОГЛАСИЕ: потребуются ли обновления Политики cookie и Политики
+     персональных данных? Аналитические и маркетинговые скрипты загружайте
+     ТОЛЬКО после нажатия «Принять» в cookie-баннере (см. script.js).
+  5. 152-ФЗ: при передаче персональных данных стороннему сервису обновите
+     раздел «Передача третьим лицам» в политике и список обработчиков.
+  6. КАЧЕСТВО: проверьте влияние на скорость (Lighthouse) и доступность
+     (не ломает ли фокус и скринридеры), фиксируйте версию, используйте SRI.
+  7. УДАЛЕНИЕ: как пользователь может удалить свои данные из этого сервиса?
+
+  Пока не готовы ответы на все пункты — не подключайте ничего.
+  ============================================================
+-->
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top"><span class="logo-main">Пример&nbsp;2</span><span class="logo-sub">детейлинг-студия</span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Основное меню">
+      <ul class="nav-list">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <button type="button" class="btn btn-primary nav-cta" data-open-dialog="dialog-booking">Записаться</button>
+    </nav>
+    <button type="button" class="btn btn-primary header-cta" data-open-dialog="dialog-booking">Записаться</button>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+      <span class="burger-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<noscript>
+  <p class="note container" style="margin-top:1rem">Для отправки форм нужен JavaScript. Свяжитесь с нами по телефону или e-mail из раздела «Контакты».</p>
+</noscript>
+
+<main id="main">
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Детейлинг-студия</p>
+        <h1 id="hero-title">Бережный уход за автомобилем: мойка, химчистка, полировка и защита кузова</h1>
+        <p class="lead">Работаем по записи. Состав работ и стоимость согласовываем до начала — без доплат «по факту».</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-open-dialog="dialog-booking">Записаться</button>
+          <a class="btn btn-outline" href="#services">Услуги и цены</a>
+        </div>
+        <p class="hero-note">Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a> </p>
+      </div>
+      <figure class="hero-figure reveal">
+        <img src="img/photo-hero.svg" width="800" height="600" alt="Автомобиль в детейлинг-студии после мойки и полировки кузова (заглушка, замените фото)">
+        <figcaption class="visually-hidden">Фото работ студии</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ИСТОРИЯ БИЗНЕСА -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="about-title">История бизнеса</h2>
+        <p class="lead">Небольшой рассказ о студии.</p>
+      </div>
+      <p class="note reveal"><strong></strong> Расскажите, когда и кем основана студия, как менялся сервис, чем гордитесь.</p>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Студия «Пример 2» открылась в [2018] году в [городе N]. Начинали с [двух постов мойки], постепенно добавили [полировку кузова, химчистку салона и защитные покрытия].</p>
+          <p>Чем мы гордимся:</p>
+          <ul>
+            <li>состав работ и цену фиксируем до начала — без скрытых доплат;</li>
+            <li>фотофиксация состояния автомобиля до и после работ;</li>
+            <li>используем материалы с подтверждённой лицензией и инструкцией производителя.</li>
+          </ul>
+        </div>
+        <dl class="stats reveal">
+          <div class="stat"><dt>Лет на рынке</dt><dd>[8]</dd></div>
+          <div class="stat"><dt>Обработано авто</dt><dd>[2 500+]</dd></div>
+          <div class="stat"><dt>Мастеров в команде</dt><dd>[4]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГРАФИК РАБОТЫ -->
+  <section class="section" id="hours" aria-labelledby="hours-title">
+    <div class="container">
+      <div class="hours-wrap reveal">
+        <h2 id="hours-title">График работы</h2>
+        <table class="hours-table">
+          <caption class="visually-hidden">Часы работы студии по дням недели</caption>
+          <tbody>
+            <tr><th scope="row">Понедельник — суббота</th><td>9:00 — 20:00</td></tr>
+            <tr><th scope="row">Воскресенье</th><td>10:00 — 18:00</td></tr>
+          </tbody>
+        </table>
+        <p class="note">В праздники график может отличаться — уточняйте по телефону.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section class="section section-soft" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="services-title">Услуги и цены</h2>
+        <p class="lead">Базовый список услуг.</p>
+      </div>
+      <ul class="cards">
+        <li class="card reveal"><h3>Детейлинг-мойка</h3><p>Бережная двухфазная мойка, очистка дисков, швов и уплотнителей.</p><p class="price">от [2 500] ₽</p></li>
+        <li class="card reveal"><h3>Полировка кузова</h3><p>Удаление мелких царапин и голограмм, восстановление блеска лака.</p><p class="price">от [8 000] ₽</p></li>
+        <li class="card reveal"><h3>Керамическое покрытие</h3><p>Защита лака: гидрофобность и стойкость к загрязнениям.</p><p class="price">от [15 000] ₽</p></li>
+        <li class="card reveal"><h3>Химчистка салона</h3><p>Глубокая чистка сидений, ковров и потолка экстрактором.</p><p class="price">от [6 000] ₽</p></li>
+        <li class="card reveal"><h3>Полировка фар</h3><p>Восстановление прозрачности фар и защитное покрытие.</p><p class="price">от [1 500] ₽</p></li>
+        <li class="card reveal"><h3>Кондиционирование кожи</h3><p>Очистка и питание кожаных элементов салона.</p><p class="price">от [3 000] ₽</p></li>
+      </ul>
+      <p class="note reveal">Итоговая стоимость зависит от состояния автомобиля и согласовывается до начала работ — без скрытых платежей.</p>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ РАБОТ -->
+  <section class="section" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="gallery-title">Галерея работ</h2>
+        <p class="lead">.</p>
+      </div>
+      <div class="gallery">
+        <figure class="reveal">
+          <img src="img/photo-1.svg" width="800" height="600" loading="lazy" alt="Кузов автомобиля после полировки: ровные отражения на капоте (заглушка, замените фото)">
+          <figcaption>Полировка кузова</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="img/photo-2.svg" width="800" height="600" loading="lazy" alt="Салон автомобиля после химчистки: очищенные сиденья и обивка (заглушка, замените фото)">
+          <figcaption>Химчистка салона</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="img/photo-3.svg" width="800" height="600" loading="lazy" alt="Нанесение керамического покрытия на лак автомобиля (заглушка, замените фото)">
+          <figcaption>Керамическое покрытие</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="img/photo-4.svg" width="800" height="600" loading="lazy" alt="Автомобиль во время детейлинг-мойки: обработка кузова и дисков (заглушка, замените фото)">
+          <figcaption>Детейлинг-мойка</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="img/photo-5.svg" width="800" height="600" loading="lazy" alt="Фары автомобиля после полировки: восстановленная прозрачность (заглушка, замените фото)">
+          <figcaption>Полировка фар</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="img/photo-6.svg" width="800" height="600" loading="lazy" alt="Кожаные сиденья после очистки и кондиционирования кожи (заглушка, замените фото)">
+          <figcaption>Уход за кожей салона</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="section section-soft" id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="reviews-title">Отзывы</h2>
+        <p class="lead">Мы не публикуем выдуманные отзывы: раздел заполнится реальными отзывами клиентов.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="empty-box reveal">
+          <p><strong>Здесь добавьте реальные отзывы.</strong></p>
+          <p>Публикуйте отзыв только с согласия клиента: имени, текста и (по желанию) марки авто достаточно. Скриншоты с внешних площадок размещайте с указанием источника.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="section section-soft" id="contacts" aria-labelledby="contacts-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="contacts-title">Контакты</h2>
+        <p class="lead"></p>
+      </div>
+      <div class="contacts-grid">
+        <div class="reveal">
+          <ul class="contact-list">
+            <li><h3>Адрес</h3><p>г. [Город], ул. [Улица], д. [0] 
+            <li><h3>Телефон</h3><p><a href="tel:+70000000000">+7 (000) 000-00-00</a> 
+            <li><h3>E-mail</h3><p><a href="mailto:info@example2.ru">info@example2.ru</a> 
+          </ul>
+          <div class="socials">
+            <h3 class="socials-title">Мы в соцсетях</h3>
+            <div class="socials-row">
+              <a class="btn btn-outline social-btn" href="https://vk.com/example2" target="_blank" rel="noopener" aria-label="Мы ВКонтакте (откроется в новой вкладке)">
+                <svg class="social-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.9 17.3c-5 0-8.3-3.6-8.4-9.5h2.6c.1 4.4 2.1 6.2 3.6 6.6V7.8h2.5v3.8c1.5-.2 3-1.8 3.5-3.8h2.5c-.4 2.3-1.8 3.9-2.9 4.6 1.1.5 2.7 1.9 3.3 4.5h-2.7c-.5-1.6-1.7-2.9-3.4-3.1v3.1c-.2.2-.4.3-.6.3z"/></svg>
+                <span>ВКонтакте</span>
+              </a>
+              <a class="btn btn-outline social-btn" href="https://t.me/example2" target="_blank" rel="noopener" aria-label="Наш канал в Telegram (откроется в новой вкладке)">
+                <svg class="social-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.7 4.3c.3-1.1-.8-1.7-1.7-1.3L2.9 9.7c-1.1.4-1 1.9.1 2.2l4.5 1.4 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.4-2.8 4.5 3.3c.9.6 2.1.2 2.3-.9l2.1-14.3zM8.6 12.5l9.1-5.6c.4-.2.7.2.4.5l-7.5 6.8c-.3.2-.4.5-.4.8l-.3 2.4c-.1.4-.6.4-.7 0l-1.1-3.4c-.2-.5 0-1 .5-1.5z"/></svg>
+                <span>Telegram</span>
+              </a>
+            </div>
+            <p class="socials-note">Отвечаем в течение рабочего дня: Пн–Сб 9:00–20:00, Вс 10:00–18:00.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШРИФТЫ И ИЗОБРАЖЕНИЯ -->
+  <section class="section" id="licenses" aria-labelledby="licenses-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="licenses-title">Шрифты и изображения</h2>
+        <p class="lead">Что используется на сайте и что проверить перед публикацией.</p>
+      </div>
+      <div class="licenses-grid">
+        <div class="card reveal">
+          <h3>Шрифты</h3>
+          <p>Сайт использует системные шрифты устройства (system-ui, Segoe UI, Roboto, Arial). Внешние шрифты не подключаются — отдельные лицензии не требуются.</p>
+          <p></p>
+        </div>
+        <div class="card reveal">
+          <h3>Изображения</h3>
+          <p></p>
+          <p>Храните подтверждение лицензии для каждого фото и обновите alt-тексты под реальные снимки.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Иконки и графика</h3>
+          <p>Иконки интерфейса (меню-бургер, закрытие окон) — встроенные SVG, нарисованные для этого шаблона. Сторонние наборы иконок подключайте только с проверенной лицензией.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="logo footer-logo"><span class="logo-main">Пример&nbsp;2</span><span class="logo-sub">детейлинг-студия</span></p>
+        <p class="footer-note">Уход за автомобилем: мойка, химчистка, полировка, защита. Работа по записи.</p>
+      </div>
+      <nav aria-label="Юридические документы">
+        <h2 class="footer-title">Документы</h2>
+        <ul class="footer-links">
+          <li><button type="button" class="link" data-open-dialog="dialog-privacy">Политика защиты персональных данных (152-ФЗ)</button></li>
+          <li><button type="button" class="link" data-open-dialog="dialog-offer">Публичная оферта</button></li>
+          <li><button type="button" class="link" data-open-dialog="dialog-refund">Условия возврата</button></li>
+          <li><button type="button" class="link" data-open-dialog="dialog-cookies">Политика использования cookie</button></li>
+          <li><button type="button" class="link" data-open-cookie-settings>Настройки cookie</button></li>
+        </ul>
+      </nav>
+      <nav aria-label="Управление моими данными">
+        <h2 class="footer-title">Мои данные</h2>
+        <ul class="footer-links">
+          <li><button type="button" class="link" data-open-dialog="dialog-delete">Удалить мои данные</button></li>
+          <li><button type="button" class="link" data-open-dialog="dialog-unsubscribe">Отписаться от рассылки</button></li>
+        </ul>
+        <p class="footer-note">Ссылка на отписку также есть в каждом письме рассылки.</p>
+      </nav>
+      <div>
+        <h2 class="footer-title">Реквизиты</h2>
+        <address class="footer-req">
+          <p>ООО «Пример 2» 
+          <p>ИНН [0000000000] · ОГРН [0000000000000]</p>
+          <p>Адрес: [индекс, город, улица, дом, офис]</p>
+          <p><a href="mailto:info@example2.ru">info@example2.ru</a><br><a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+        </address>
+        <p class="footer-note"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Детейлинг-студия «Пример 2»</p>
+      <p>Сайт по умолчанию не подключает аналитику, чаты и рекламные скрипты. <a class="link" href="#licenses">Шрифты и изображения</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE-БАННЕР: обе кнопки равнозначны, без тёмных паттернов -->
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Согласие на использование cookie" hidden>
+  <p class="cookie-text">Мы используем только необходимые cookie для работы сайта (например, чтобы запомнить ваш выбор здесь). Аналитических и рекламных cookie нет; если появятся — будем запрашивать согласие отдельно. Подробнее: <button type="button" class="link" data-open-dialog="dialog-cookies">политика cookie</button>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-outline" id="cookie-accept">Принять</button>
+    <button type="button" class="btn btn-outline" id="cookie-decline">Отклонить</button>
+  </div>
+</div>
+
+<!-- ЗАПИСЬ -->
+<dialog id="dialog-booking" aria-labelledby="dialog-booking-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="dialog-booking-title">Запись на детейлинг</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Закрыть окно записи"><span aria-hidden="true">&#10005;</span></button>
+    </div>
+    <p class="dialog-lead">Оставьте имя и телефон или e-mail — перезвоним и подтвердим время. Другие данные не нужны.</p>
+    <form class="form" data-form data-form-name="Запись" data-success="Заявка принята. Мы свяжемся с вами для подтверждения записи." novalidate>
+      <div class="field">
+        <label for="bk-name">Имя <span class="req" aria-hidden="true">*</span></label>
+        <input id="bk-name" name="name" type="text" autocomplete="name" data-rule="name" required aria-describedby="bk-name-err" autofocus>
+        <p class="error" id="bk-name-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="bk-contact">Телефон или e-mail <span class="req" aria-hidden="true">*</span></label>
+        <input id="bk-contact" name="contact" type="text" inputmode="tel" data-rule="contact" required aria-describedby="bk-contact-hint bk-contact-err">
+        <p class="hint" id="bk-contact-hint">Одно поле: укажите телефон или почту — как удобнее.</p>
+        <p class="error" id="bk-contact-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="bk-service">Услуга (необязательно)</label>
+        <select id="bk-service" name="service">
+          <option value="">— выберите, если уже знаете —</option>
+          <option>Детейлинг-мойка</option>
+          <option>Полировка кузова</option>
+          <option>Керамическое покрытие</option>
+          <option>Химчистка салона</option>
+          <option>Полировка фар</option>
+          <option>Кондиционирование кожи</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bk-comment">Комментарий (необязательно)</label>
+        <textarea id="bk-comment" name="comment" rows="3" placeholder="Марка авто, удобное время звонка"></textarea>
+      </div>
+      <fieldset class="consents">
+        <legend class="visually-hidden">Согласия на обработку данных</legend>
+        <div class="checkbox">
+          <input id="bk-consent" name="consent" type="checkbox" data-rule="consent" required aria-describedby="bk-consent-err">
+          <label for="bk-consent">Даю согласие на обработку моих персональных данных <span class="req" aria-hidden="true">*</span></label>
+          <p class="consent-doc"><button type="button" class="link" data-open-dialog="dialog-privacy">Политика защиты персональных данных (152-ФЗ)</button></p>
+          <p class="error" id="bk-consent-err" aria-live="polite"></p>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
+
+<!-- ПОЛИТИКА ПЕРСОНАЛЬНЫХ ДАННЫХ -->
+<dialog id="dialog-privacy" aria-labelledby="privacy-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="privacy-title">Политика защиты персональных данных</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Закрыть окно"><span aria-hidden="true">&#10005;</span></button>
+    </div>
+    <p class="note">Шаблон документа. Заполните поля в [скобках], сверьте с процессами компании и согласуйте с юристом перед публикацией. Редакция от [дата].</p>
+    <div class="legal">
+      <h3>1. Оператор</h3>
+      <p>Оператор персональных данных — [полное наименование, ИНН, ОГРН, адрес, e-mail, телефон]. Политика действует в отношении всех данных, которые оператор получает через сайт и при оказании услуг.</p>
+      <h3>2. Какие данные мы собираем</h3>
+      <p>Минимально необходимые: имя; телефон или e-mail; текст обращения, отзыва или заявки; отметки о согласиях (включая согласие законного представителя, если применимо). Технические данные: cookie и сохранённый выбор согласия на cookie. Мы не собираем данные, без которых можно обойтись, и не запрашиваем паспортные данные через сайт.</p>
+      <h3>3. Цели обработки</h3>
+      <ul>
+        <li>связаться с вами по заявке и согласовать запись;</li>
+        <li>оказание услуг и исполнение договора;</li>
+        <li>модерация и публикация отзывов — только с согласия автора;</li>
+        <li>рассылка — только при отдельном согласии, с отпиской в один клик;</li>
+        <li>исполнение требований закона.</li>
+      </ul>
+      <h3>4. Правовые основания</h3>
+      <p>Ваше согласие (п. 1 ч. 1 ст. 6 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных»), исполнение договора и требования законодательства.</p>
+      <h3>5. Данные детей</h3>
+      <p>Данные детей до 14 лет не обрабатываются. Обработка персональных данных несовершеннолетних в возрасте от 14 до 18 лет осуществляется с письменного согласия законного представителя либо с его общего одобрения.</p>
+      <h3>6. Сроки хранения</h3>
+      <p>Данные хранятся, пока не достигнуты цели обработки или пока вы не отзовёте согласие, кроме случаев, когда закон требует хранения дольше (например, бухгалтерские документы).</p>
+      <h3>7. Передача третьим лицам</h3>
+      <p>Данные не продаются и не передаются для самостоятельного маркетинга. Обработчики на момент публикации: [не используется / перечислить сервисы]. При подключении новых сервисов этот раздел и Политика cookie обновляются.</p>
+      <h3>8. Ваши права</h3>
+      <p>Вы можете запросить доступ к данным, их уточнение, блокирование или удаление, а также отозвать согласие. Способы: кнопка «Удалить мои данные» в футере сайта, письмо на [e-mail], телефон [номер]. Срок ответа — до [10 рабочих дней].</p>
+      <h3>9. Cookie</h3>
+      <p>Использование cookie описано в отдельной Политике использования cookie.</p>
+      <h3>10. Изменения политики</h3>
+      <p>Актуальная редакция всегда доступна на сайте. Существенные изменения публикуются с новой датой редакции.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ОФЕРТА -->
+<dialog id="dialog-offer" aria-labelledby="offer-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="offer-title">Публичная оферта</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Закрыть окно"><span aria-hidden="true">&#10005;</span></button>
+    </div>
+    <p class="note">Шаблон документа. Заполните [скобки], дополните своими условиями и согласуйте с юристом перед публикацией. Редакция от [дата].</p>
+    <div class="legal">
+      <h3>1. Термины</h3>
+      <p>Исполнитель — [реквизиты компании]. Заказчик — посетитель сайта, оформивший запись. Акцепт оферты — подтверждённая запись на услугу.</p>
+      <h3>2. Предмет</h3>
+      <p>Услуги детейлинга по прайсу, размещённому на сайте. Итоговый состав работ и стоимость согласуются до начала работ и фиксируются в заказ-наряде.</p>
+      <h3>3. Цена и оплата</h3>
+      <p>Цена из заказ-наряда окончательна. Дополнительные работы выполняются только после согласия заказчика. Скрытые платежи и доплаты «по факту» без согласования не допускаются.</p>
+      <h3>4. Запись и отмена</h3>
+      <p>Запись подтверждается [мастером по телефону или сообщением]. Заказчик может перенести или отменить запись, уведомив не позднее чем за [24 часа]. Условия возврата предоплаты — в разделе «Условия возврата».</p>
+      <h3>5. Ответственность</h3>
+      <p>Исполнитель отвечает за сохранность автомобиля во время работ в пределах, установленных законом. Претензии по качеству принимаются в порядке раздела «Условия возврата».</p>
+      <h3>6. Реквизиты</h3>
+      <p>[Полное наименование, ИНН, ОГРН, адрес, e-mail, телефон.]</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- УСЛОВИЯ ВОЗВРАТА -->
+<dialog id="dialog-refund" aria-labelledby="refund-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="refund-title">Условия возврата</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Закрыть окно"><span aria-hidden="true">&#10005;</span></button>
+    </div>
+    <p class="note">Шаблон документа. Подставьте свои сроки и правила, согласуйте с юристом. Редакция от [дата].</p>
+    <div class="legal">
+      <h3>1. Отмена и перенос записи</h3>
+      <p>При отмене записи не позднее чем за [24 часа] предоплата возвращается полностью. При более поздней отмене [выберите: удерживается X% / предоплата переносится на новую дату].</p>
+      <h3>2. Качество услуг</h3>
+      <p>Если результат работ не соответствует согласованному заказ-наряду, сообщите в течение [3 дней] после выдачи автомобиля. Мы осматриваем автомобиль и по результатам устраняем недостатки бесплатно или возвращаем стоимость соответствующей услуги.</p>
+      <h3>3. Срок возврата</h3>
+      <p>Возврат выполняется на те же реквизиты, с которых была оплата, в срок до [10 рабочих дней] с момента согласования.</p>
+      <h3>4. Как оформить</h3>
+      <p>Заявку на возврат можно оставить по телефону [номер], на e-mail [почта] или лично в студии. Мы подтверждаем получение заявки в течение [1 рабочего дня].</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ПОЛИТИКА COOKIE -->
+<dialog id="dialog-cookies" aria-labelledby="cookies-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="cookies-title">Политика использования cookie</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Закрыть окно"><span aria-hidden="true">&#10005;</span></button>
+    </div>
+    <div class="legal">
+      <h3>1. Что такое cookie</h3>
+      <p>Cookie — небольшие записи, которые сайт сохраняет в вашем браузере. Для хранения вашего выбора по согласию сайт также использует localStorage.</p>
+      <h3>2. Какие cookie используются сейчас</h3>
+      <ul>
+        <li>Необходимые: сохранение вашего выбора в cookie-баннере, чтобы не показывать запрос повторно. Эти записи не содержат персональных данных и не передаются третьим лицам.</li>
+        <li>Аналитические и маркетинговые: не подключены.</li>
+      </ul>
+      <h3>3. Как управлять</h3>
+      <p>Изменить выбор можно в любой момент: ссылка «Настройки cookie» в футере открывает запрос заново. Также можно очистить данные сайта в настройках браузера.</p>
+      <h3>4. Если появятся сторонние сервисы</h3>
+      <p>Перед подключением любой аналитики, чата или рекламы необходимо: проверить, какие данные передаёт сервис; изучить его политику; обновить эту политику и Политику персональных данных; запрашивать согласие до загрузки таких скриптов. Чек-лист — в комментарии в коде index.html.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ОТПИСКА ОТ РАССЫЛКИ -->
+<dialog id="dialog-unsubscribe" aria-labelledby="dialog-unsub-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="dialog-unsub-title">Отписка от рассылки</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Закрыть окно отписки"><span aria-hidden="true">&#10005;</span></button>
+    </div>
+    <p class="dialog-lead">Введите e-mail, на который приходят письма, и нажмите «Отписаться». Без подтверждений и дополнительных вопросов.</p>
+    <form class="form" data-form data-form-name="Отписка" data-success="Готово: вы отписаны от рассылки." novalidate>
+      <div class="field">
+        <label for="unsub-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+        <input id="unsub-email" name="email" type="email" autocomplete="email" data-rule="email" required aria-describedby="unsub-email-err" autofocus>
+        <p class="error" id="unsub-email-err" aria-live="polite"></p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Отписаться</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="note">Для владельца: ссылка отписки в письмах должна вести на этот раздел сайта и отписывать в один клик, без входа в аккаунт.</p>
+  </div>
+</dialog>
+
+<!-- УДАЛЕНИЕ ДАННЫХ -->
+<dialog id="dialog-delete" aria-labelledby="dialog-delete-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="dialog-delete-title">Удалить мои данные</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Закрыть окно удаления данных"><span aria-hidden="true">&#10005;</span></button>
+    </div>
+    <p class="dialog-lead">Вы можете запросить удаление своих персональных данных: имени, телефона, e-mail и текстов обращений.</p>
+    <ol class="legal-list">
+      <li>Отправьте запрос через форму ниже или письмом на [info@example2.ru].</li>
+      <li>Мы рассмотрим запрос и ответим в срок до [10 рабочих дней].</li>
+      <li>Данные удаляются, кроме тех, что мы обязаны хранить по закону (например, документы об оплате).</li>
+    </ol>
+    <form class="form" data-form data-form-name="Удаление данных" data-success="Запрос на удаление принят. Мы ответим на указанный контакт." novalidate>
+      <div class="field">
+        <label for="dl-contact">Телефон или e-mail, который вы указывали <span class="req" aria-hidden="true">*</span></label>
+        <input id="dl-contact" name="contact" type="text" data-rule="contact" required aria-describedby="dl-contact-err" autofocus>
+        <p class="error" id="dl-contact-err" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="dl-comment">Что именно удалить (необязательно)</label>
+        <textarea id="dl-comment" name="comment" rows="3" placeholder="Например: удалить заявку от 12 числа и телефон"></textarea>
+      </div>
+      <fieldset class="consents">
+        <legend class="visually-hidden">Согласие на обработку данных</legend>
+        <div class="checkbox">
+          <input id="dl-consent" name="consent" type="checkbox" data-rule="consent" required aria-describedby="dl-consent-err">
+          <label for="dl-consent">Даю согласие на обработку моих контактных данных для ответа на запрос <span class="req" aria-hidden="true">*</span></label>
+          <p class="consent-doc"><button type="button" class="link" data-open-dialog="dialog-privacy">Политика защиты персональных данных (152-ФЗ)</button></p>
+          <p class="error" id="dl-consent-err" aria-live="polite"></p>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn btn-primary btn-block">Отправить запрос</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

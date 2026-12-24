@@ -1,0 +1,489 @@
+/* ============================================================
+   Детейлинг-студия «Пример 2» — style.css
+   Светлая палитра: белый фон, светло-серые поверхности,
+   тёплый медно-оранжевый акцент. Контраст текста — не ниже WCAG AA.
+   ============================================================ */
+
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f5f6f8;
+  --ink: #1f2937;
+  --muted: #4b5563;
+  --line: #e5e7eb;
+  --accent: #b45309;        /* акцентный текст на белом — 5.0:1 */
+  --accent-strong: #9a3412; /* фон кнопок с белым текстом — 7.3:1 */
+  --accent-dark: #7c2d12;
+  --accent-soft: #fdf3ea;
+  --error: #b42318;
+  --ok: #166534;
+  --radius: 14px;
+  --radius-s: 10px;
+  --shadow: 0 10px 30px rgba(31, 41, 55, .08);
+  --header-h: 64px;
+}
+
+/* ---------- База ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* Блокировка прокрутки фона при открытой модалке.
+   Ширину скроллбара компенсирует script.js через --scrollbar-comp,
+   поэтому контент страницы не «прыгает» и правая полоса не дублируется. */
+body.no-scroll { overflow: hidden; padding-right: var(--scrollbar-comp, 0px); }
+
+img { max-width: 100%; display: block; height: auto; }
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(1.75rem, 4.5vw, 2.6rem); margin: 0 0 .8rem; }
+h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 .5rem; }
+h3 { font-size: 1.12rem; margin: 0 0 .5rem; }
+
+p { margin: .5rem 0; }
+a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+a:hover { color: var(--accent-dark); text-decoration-color: var(--accent-dark); }
+
+/* Подчёркивание не обрезается в узких колонках и при переносе строк */
+.contact-list a, .footer-req a, .footer-bottom a, .link, .cookie-text .link, .hero-note a {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+ul { padding-left: 1.25rem; }
+
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 1.5rem);
+}
+
+section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute; left: -100vw; top: 0; z-index: 100;
+  padding: .6rem 1rem;
+  background: var(--accent-strong); color: #fff;
+  border-radius: 0 0 10px 0; text-decoration: none;
+}
+.skip-link:focus { left: 0; color: #fff; }
+
+.note {
+  font-size: .9rem; color: var(--muted);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: .6rem .9rem; border-radius: 0 8px 8px 0;
+  margin: 1rem 0;
+}
+.note strong { color: var(--accent-dark); }
+
+.tag {
+  display: inline-block; font-size: .74rem; line-height: 1.4;
+  background: var(--accent-soft); color: var(--accent-dark);
+  border: 1px solid #ecc9a8; border-radius: 999px;
+  padding: .05rem .5rem; vertical-align: middle; white-space: nowrap;
+}
+
+.link {
+  padding: 0; border: none; background: none;
+  font: inherit; color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.link:hover { color: var(--accent-dark); }
+
+.req { color: var(--accent-strong); font-weight: 700; }
+.hint { font-size: .85rem; color: var(--muted); margin: .3rem 0 0; }
+
+/* ---------- Кнопки: лёгкое масштабирование при наведении ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .72rem 1.3rem;
+  border: 1.5px solid transparent; border-radius: var(--radius-s);
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn:hover { transform: scale(1.03); }
+.btn:active { transform: scale(.98); }
+
+.btn-primary { background: var(--accent-strong); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); color: #fff; }
+
+.btn-outline { background: #fff; color: var(--accent-strong); border-color: var(--accent-strong); }
+.btn-outline:hover { background: var(--accent-soft); color: var(--accent-dark); }
+
+.btn-block { width: 100%; }
+
+/* ---------- Шапка ---------- */
+
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex; align-items: center; gap: 1rem;
+  min-height: var(--header-h); position: relative;
+}
+
+.logo {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 5px; /* компактный, но заметный зазор между строками — без наложения */
+  color: var(--ink); text-decoration: none;
+}
+.logo:hover { color: var(--accent-strong); }
+.logo-main { font-size: 1.3rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.logo-sub { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); line-height: 1.2; }
+.footer-logo { margin: 0; } /* те же отступы и выравнивание, что у логотипа в шапке */
+
+@media (max-width: 768px) {
+  .logo { gap: 4px; } /* на узких экранах чуть меньше — наложение по-прежнему исключено */
+  .logo-main { font-size: 1.12rem; }
+  .logo-sub { font-size: .62rem; letter-spacing: .12em; }
+}
+
+.site-nav { margin-left: auto; }
+.nav-list { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+.nav-list a { color: var(--ink); text-decoration: none; font-weight: 600; padding: .35rem .1rem; }
+.nav-list a:hover { color: var(--accent-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.nav-list a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.nav-cta { display: none; }
+.header-cta { white-space: nowrap; }
+
+.burger {
+  display: none;
+  width: 44px; height: 44px;
+  border: 1.5px solid var(--line); border-radius: 10px;
+  background: #fff; cursor: pointer;
+  align-items: center; justify-content: center;
+}
+.burger-box { display: flex; flex-direction: column; gap: 4px; width: 20px; }
+.burger-box span { height: 2px; border-radius: 2px; background: var(--ink); transition: transform .2s ease, opacity .2s ease; }
+.burger[aria-expanded="true"] .burger-box span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger[aria-expanded="true"] .burger-box span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] .burger-box span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- Секции ---------- */
+
+.section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.section-soft { background: var(--bg-soft); }
+.section-head { max-width: 70ch; margin-bottom: 1.8rem; }
+.lead { color: var(--muted); margin: 0; max-width: 62ch; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Главный экран ---------- */
+
+.hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.hero-grid {
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+}
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .1em;
+  font-size: .85rem; font-weight: 700; color: var(--accent-strong);
+  margin: 0 0 .6rem;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.4rem; }
+.hero-note { margin-top: 1.1rem; color: var(--muted); font-size: .95rem; }
+.hero-figure { margin: 0; }
+.hero-figure img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* ---------- О нас ---------- */
+
+.about-grid {
+  display: grid; grid-template-columns: 1.15fr .85fr;
+  gap: clamp(1.5rem, 4vw, 2.5rem); margin-top: 1.5rem; align-items: start;
+}
+/* Одинаковая высота карточек; подпись сверху на одной линии, цифры прижаты
+   к нижней границе фиксированной строки 2.6rem — «8», «2 500+» и «4» на одной горизонтали. */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; }
+.stat {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem .6rem; text-align: center;
+  display: flex; flex-direction: column; min-height: 9rem;
+}
+.stat dt {
+  font-size: .85rem; color: var(--muted); line-height: 1.35;
+  flex: 1 0 auto;
+  display: flex; align-items: flex-start; justify-content: center;
+}
+.stat dd {
+  margin: 0; font-size: 1.7rem; font-weight: 700; color: var(--accent-strong);
+  height: 2.6rem;
+  display: flex; align-items: flex-end; justify-content: center;
+  white-space: nowrap; /* «2 500+» не переносится — линия цифр не ломается */
+}
+
+/* ---------- Услуги ---------- */
+
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.2rem; list-style: none; margin: 0; padding: 0;
+}
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.35rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.card p { color: var(--muted); margin: .35rem 0; font-size: .95rem; }
+.price { font-weight: 700; color: var(--accent-strong); font-size: 1.02rem; }
+
+/* ---------- Галерея ---------- */
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; border-radius: var(--radius-s); border: 1px solid var(--line); }
+.gallery figcaption { font-size: .9rem; color: var(--muted); margin-top: .45rem; }
+
+/* ---------- Отзывы ---------- */
+
+/* После удаления формы «Оставить отзыв» — одна колонка, без пустой ячейки */
+.reviews-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.empty-box {
+  max-width: 760px;
+  border: 2px dashed #9ca3af; border-radius: var(--radius);
+  background: #fff; padding: 2rem 1.5rem; text-align: center; color: var(--muted);
+}
+.empty-box strong { color: var(--ink); font-size: 1.05rem; }
+
+/* ---------- Соцсети ---------- */
+
+.socials { margin-top: 1.6rem; }
+.socials-title { margin: 0 0 .7rem; }
+.socials-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+.social-btn { padding: .6rem 1.15rem; }
+.social-icon { flex: none; }
+.socials-note {
+  margin: .9rem 0 0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+/* ---------- График работы ---------- */
+
+.hours-table { width: 100%; max-width: 560px; border-collapse: collapse; margin: 1.2rem 0 .4rem; }
+.hours-table th, .hours-table td { border: 1px solid var(--line); padding: .7rem 1rem; text-align: left; }
+.hours-table th { background: var(--bg-soft); font-weight: 600; width: 55%; }
+
+/* ---------- Контакты ---------- */
+
+/* После удаления формы «Написать нам» остался один текстовый блок:
+   одна колонка, выравнивание по верху, ограниченная ширина без «дыры» справа. */
+.contacts-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 1.2rem; max-width: 760px;
+}
+
+/* Текстовый блок начинается ближе к заголовку вкладки */
+#contacts.section { padding-top: clamp(1.5rem, 3.5vw, 3rem); }
+#contacts .section-head { margin-bottom: 1.1rem; }
+#contacts .contact-list { margin-bottom: 0; }
+#contacts .contact-list li { margin-bottom: .8rem; }
+#contacts .socials { margin-top: 1.2rem; }
+.contact-list { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.contact-list li { margin-bottom: 1.1rem; }
+.contact-list h3 { font-size: .95rem; color: var(--muted); margin: 0 0 .15rem; }
+.contact-list p { margin: 0; font-weight: 600; }
+
+/* ---------- Формы ---------- */
+
+.form {
+  display: grid; gap: 1rem;
+  background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.5rem;
+}
+.field label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.field input[type="text"], .field input[type="email"], .field textarea, .field select {
+  width: 100%; padding: .7rem .9rem;
+  border: 1.5px solid #6b7280; border-radius: var(--radius-s);
+  font: inherit; color: var(--ink); background: #fff;
+}
+.field textarea { resize: vertical; }
+.field.invalid input, .field.invalid textarea { border-color: var(--error); }
+.error { color: var(--error); font-size: .85rem; min-height: 1.1em; margin: .3rem 0 0; }
+
+.checkbox {
+  display: grid; grid-template-columns: auto 1fr;
+  column-gap: .65rem; row-gap: .15rem;
+  font-size: .93rem;
+}
+.checkbox input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin-top: .18rem; accent-color: var(--accent-strong); }
+.checkbox label { line-height: 1.45; }
+.checkbox .consent-doc { grid-column: 2; margin: 0; font-size: .84rem; }
+.checkbox .error { grid-column: 1 / -1; margin: 0; }
+
+.consents { border: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+
+.form-status { margin: .2rem 0 0; font-size: .95rem; min-height: 1.2em; }
+.form-status.ok { color: var(--ok); background: #eef7ef; border: 1px solid #bfe0c5; border-radius: var(--radius-s); padding: .7rem .9rem; }
+.form-status.error { color: var(--error); background: #fdf0ef; border: 1px solid #f0c4c0; border-radius: var(--radius-s); padding: .7rem .9rem; }
+
+/* ---------- Лицензии ---------- */
+
+.licenses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+
+/* ---------- Футер ---------- */
+
+.site-footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding: 3rem 0 2rem; }
+/* Отступ между столбцами 32px (рамка 24–32px); min-width: 0 не даёт
+   длинным строкам «Документов» заходить на столбец с логотипом. */
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem; }
+.footer-grid > * { min-width: 0; }
+.footer-title { font-size: 1rem; margin: 0 0 .7rem; }
+/* Весь столбец «Документы» — по левому краю; длинные строки переносятся
+   по словам, без nowrap и без обрезки. */
+.footer-title { text-align: left; }
+.footer-links {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: .5rem;
+  text-align: left;
+}
+.footer-links li { text-align: left; }
+.footer-links .link {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.footer-note { color: var(--muted); font-size: .87rem; margin: .7rem 0 0; }
+.footer-req { font-style: normal; }
+.footer-req p { margin: .25rem 0; font-size: .92rem; }
+.footer-bottom {
+  margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between;
+  color: var(--muted); font-size: .9rem;
+}
+.footer-bottom p { margin: 0; }
+
+/* ---------- Cookie-баннер ---------- */
+
+.cookie-banner {
+  position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 60;
+  max-width: 1120px; margin-inline: auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1rem 1.2rem;
+}
+.cookie-text { margin: 0; flex: 1 1 340px; font-size: .92rem; }
+.cookie-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+/* ---------- Диалоги ---------- */
+
+dialog {
+  border: none; padding: 0;
+  border-radius: 16px;
+  width: min(680px, calc(100vw - 2rem));
+  max-height: min(86vh, 900px);
+  box-shadow: 0 24px 60px rgba(17, 24, 39, .28);
+  overflow: hidden; /* скролл только у внутреннего блока — ровно одна полоса прокрутки */
+}
+dialog::backdrop { background: rgba(17, 24, 39, .55); }
+/* Единственный скроллящийся контейнер модалки */
+.dialog-inner {
+  padding: 1.4rem clamp(1.1rem, 3vw, 1.8rem) 1.6rem;
+  max-height: min(86vh, 900px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch; /* плавная прокрутка модалки на мобильных */
+  scrollbar-gutter: stable;
+}
+.dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.dialog-head h2 { margin: 0; font-size: 1.35rem; }
+.dialog-lead { color: var(--muted); margin: .2rem 0 1rem; }
+.icon-btn {
+  flex: none; width: 40px; height: 40px;
+  border: 1.5px solid var(--line); border-radius: 10px;
+  background: #fff; color: var(--ink);
+  font-size: 1.05rem; line-height: 1; cursor: pointer;
+}
+.icon-btn:hover { background: var(--bg-soft); }
+
+.legal h3 { font-size: 1.02rem; margin: 1.2rem 0 .35rem; }
+.legal p, .legal li { font-size: .94rem; }
+.legal ul, .legal ol { padding-left: 1.3rem; }
+.legal-list { padding-left: 1.3rem; margin: .8rem 0; }
+.legal-list li { font-size: .94rem; margin: .3rem 0; }
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 960px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .burger { display: inline-flex; margin-left: auto; }
+  .header-cta { display: none; }
+  .nav-cta { display: inline-flex; justify-content: center; }
+  .site-nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    margin: 0; padding: 1rem clamp(1rem, 4vw, 1.5rem) 1.3rem;
+    background: #fff; border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    display: grid; gap: 1rem;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .site-nav.open { opacity: 1; visibility: visible; transform: none; }
+  .nav-list { flex-direction: column; gap: .2rem; }
+  .nav-list a { display: block; padding: .55rem .15rem; font-size: 1.05rem; }
+  .hero-grid, .about-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .gallery { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .btn-row { flex-direction: column; }
+  .btn-row .btn { width: 100%; }
+  .cookie-actions { width: 100%; }
+  .cookie-actions .btn { flex: 1 1 auto; }
+  .form { padding: 1.15rem; }
+  .socials-row { flex-direction: column; }
+  .social-btn { width: 100%; }
+}
+
+/* ---------- Уважение к prefers-reduced-motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .card, .burger-box span, .site-nav { transition: none; }
+  .btn:hover, .btn:active, .card:hover { transform: none; }
+}
